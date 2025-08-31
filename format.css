@@ -1,0 +1,6 @@
+.price-tax {
+    color: darkgreen; /* optional for readability */
+}
+.price-notax {
+    color: darkred;
+}

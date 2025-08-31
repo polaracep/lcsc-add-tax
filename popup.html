@@ -1,0 +1,105 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <title>Simple Popup</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    @font-face {
+      font-family: Poppins SemiBold;
+      font-display: swap;
+      src: url(https://static.lcsc.com/feassets/pc/fonts/poppins/Poppins-SemiBold.ttf)
+    }
+
+    @font-face {
+      font-family: Poppins;
+      font-display: swap;
+      src: url(https://static.lcsc.com/feassets/pc/fonts/poppins/Poppins-Regular.ttf)
+    }
+
+    :root {
+      /*font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;*/
+      font-family: Poppins;
+    }
+
+    body {
+      margin: 0;
+      min-width: 220px;
+    }
+
+    .banner {
+      background: #eee;
+      padding: 8px 12px;
+      font-weight: 600;
+      border-bottom: 1px solid #ddd;
+      font-family: Poppins SemiBold;
+    }
+
+    .content {
+      padding: 10px 12px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      margin: 8px 0;
+    }
+
+    input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+    }
+
+    #tax-output {
+      display: inline-block;
+      width: 4ch;
+      /* space for up to '100' (+ a little breathing room) */
+      text-align: right;
+      /* nice alignment */
+      font-variant-numeric: tabular-nums;
+      /* fixed-width digits if supported */
+    }
+
+    #tax-output::after {
+      content: '%';
+      margin-left: 2px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="banner">Show LCSC prices w/tax in any currency</div>
+
+  <div class="content">
+    <div class="row">
+      <label for="show">Show the labels</label>
+      <input id="show" type="checkbox" checked>
+    </div>
+    <div class="row">
+      <label for="tax">Show tax</label>
+      <input id="tax" type="checkbox" checked>
+    </div>
+    <div class="row">
+      <label for="custom-tax">Tax rate (%)</label>
+      <input id="custom-tax" type="range" min="0" max="100" value="21">
+      <output id="tax-output">21</output>
+    </div>
+    <div class="row">
+      <label for="convert">Convert to currency</label>
+      <input id="convert" type="checkbox" checked>
+    </div>
+    <div class="row">
+      <label for="currency">Currency</label>
+      <input id="currency" type="text" value="CZK">
+    </div>
+    <input id="reload-values" type="submit" value="Save/Update values">
+    <button id="reset-defaults" type="button">Reset to default</button>
+  </div>
+  </div>
+</body>
+
+<script src=popup.js></script>
+
+</html>

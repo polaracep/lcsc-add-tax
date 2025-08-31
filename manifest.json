@@ -1,0 +1,37 @@
+{
+  "manifest_version": 2,
+  "name": "Tax LCSC prices",
+  "version": "1.0",
+
+  "description": "Add 21% tax to prices on LCSC",
+
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "scripting",
+    "webRequest",
+    "webRequestBlocking", 
+    "webNavigation",
+    "storage",
+    "https://hexarate.paikama.co/*",
+    "https://static.lcsc.com/*"
+  ],
+  "icons": {
+    "48": "icons/icon-48.png"
+  },
+  "browser_action": {
+    "default_icon": "icons/icon-48.png",
+    "default_title": "LCSC Tax",
+    "default_popup": "popup.html"
+  },
+  "host_permissions": ["https://lcsc.com/*"],
+  "background": { "scripts": ["background.js"] },
+
+  "content_scripts": [
+    {
+      "matches": ["*://*.lcsc.com/*"],
+      "js": ["show-tax.js"],
+      "css": ["format.css"]
+    }
+  ]
+}
